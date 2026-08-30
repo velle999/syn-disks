@@ -1,0 +1,27 @@
+pkgbase = syn-disks
+	pkgdesc = SynapseOS disk utility: drives, partitions, health, mounting and formatting
+	pkgver = 0.1.0
+	pkgrel = 22
+	url = https://github.com/velle999/SYNAPSE
+	arch = x86_64
+	license = GPL-2.0-or-later
+	makedepends = meson
+	makedepends = ninja
+	makedepends = gcc
+	depends = glibc
+	depends = util-linux
+	depends = e2fsprogs
+	depends = btrfs-progs
+	depends = xfsprogs
+	depends = dosfstools
+	depends = exfatprogs
+	depends = ntfsprogs
+	optdepends = quickshell: the graphical window (syn-disks gui)
+	optdepends = udisks2: mount, unmount and safely remove drives without root
+	optdepends = smartmontools: drive health (syn-disks smart)
+	optdepends = polkit: authorisation for formatting
+	optdepends = ntfs-3g: mount NTFS volumes on a kernel without the ntfs3 driver
+	source = syn-disks-0.1.0.tar.gz::https://github.com/velle999/SYNAPSE/releases/download/syn-disks-0.1.0-22/syn-disks-0.1.0.tar.gz
+	sha256sums = SKIP
+
+pkgname = syn-disks
