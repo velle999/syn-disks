@@ -1,7 +1,7 @@
 pkgbase = syn-disks
 	pkgdesc = SynapseOS disk utility: drives, partitions, health, mounting and formatting
 	pkgver = 0.1.0
-	pkgrel = 23
+	pkgrel = 24
 	url = https://github.com/velle999/SYNAPSE
 	arch = x86_64
 	license = GPL-2.0-or-later
@@ -21,7 +21,7 @@ pkgbase = syn-disks
 	optdepends = smartmontools: drive health (syn-disks smart)
 	optdepends = polkit: authorisation for formatting
 	optdepends = ntfs-3g: mount NTFS volumes on a kernel without the ntfs3 driver
-	source = syn-disks-0.1.0.tar.gz::https://github.com/velle999/syn-disks/releases/download/0.1.0-23/syn-disks-0.1.0.tar.gz
+	source = syn-disks-0.1.0.tar.gz::https://github.com/velle999/syn-disks/releases/download/0.1.0-24/syn-disks-0.1.0.tar.gz
 	sha256sums = SKIP
 
 pkgname = syn-disks
