@@ -22,6 +22,9 @@ pkgbase = syn-disks
 	optdepends = polkit: authorisation for formatting
 	optdepends = ntfs-3g: mount NTFS volumes on a kernel without the ntfs3 driver
 	source = syn-disks-0.1.0.tar.gz::https://github.com/velle999/syn-disks/releases/download/0.1.0-25/syn-disks-0.1.0.tar.gz
+	source = syn-disks-0.1.0.tar.gz.sig::https://github.com/velle999/syn-disks/releases/download/0.1.0-25/syn-disks-0.1.0.tar.gz.sig
+	validpgpkeys = 648B4C32942C79B20E8AC3F49CECEBCDF48037C1
+	sha256sums = SKIP
 	sha256sums = SKIP
 
 pkgname = syn-disks
