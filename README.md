@@ -22,8 +22,14 @@ before making one, and says what is protecting each partition.
 ```bash
 syn-disks mount /dev/sdb1    # through udisks2, no root needed
 syn-disks unmount /dev/sdb1
-syn-disks eject /dev/sdb     # flush, unmount everything, power it down
+syn-disks eject /dev/sdb     # unmount, lock, flush, power it down
 ```
+
+`eject` unmounts every filesystem on the drive and locks every encrypted
+volume, then powers the drive down. If anything cannot be unmounted, it stops
+there and says what is still in use; the drive stays on. It does not touch the
+drive the system runs from, live swap, or an LVM group or RAID array on the
+drive.
 
 ## Partitioning and formatting
 
@@ -92,4 +98,4 @@ Developed in [the SynapseOS monorepo](https://github.com/velle999/SYNAPSE),
 in `syn-disks/`. **This repository is generated from it** — the PKGBUILD, a
 generated `.SRCINFO` and this README — so issues and patches belong there.
 
-syn-disks 0.1.0-26 · GPL-2.0-or-later
+syn-disks 0.1.0-27 · GPL-2.0-or-later
