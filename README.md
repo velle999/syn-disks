@@ -41,6 +41,28 @@ confirmed — there is no flag for it.
 Supported filesystems are ext4, btrfs, xfs, vfat, exfat and ntfs; each needs
 its own userspace tools, which are pulled in as dependencies.
 
+## Copying a partition
+
+```bash
+syn-disks copypart /dev/sdb1 /dev/sdc1 -n              # what it would do
+syn-disks copypart /dev/sdb1 /dev/sdc1 --yes           # a straight copy
+syn-disks copypart /dev/sdb1 /dev/sdc1 --rescue --yes  # from a failing drive
+```
+
+Both partitions must already exist, and the destination must be at least as
+large. Everything on the destination is replaced, including its filesystem
+UUID and label, which become the source's.
+
+A straight copy stops at the first part of the source it cannot read. When it
+does, the destination is wiped, so the unfinished copy is not recognised as a
+filesystem, and the message says how far it got and points at rescue mode.
+
+`--rescue` copies with GNU ddrescue (install `ddrescue`). It copies around the
+parts that cannot be read, fills them with zeros on the destination, and says
+how much was lost; it exits 4 when anything was. On a failing drive it can take
+hours. Check the filesystem on the copy before trusting it, and copy the files
+you need off it.
+
 ## Notes
 
 SMART needs root; `--elevate` asks for authorisation through polkit rather
@@ -70,4 +92,4 @@ Developed in [the SynapseOS monorepo](https://github.com/velle999/SYNAPSE),
 in `syn-disks/`. **This repository is generated from it** — the PKGBUILD, a
 generated `.SRCINFO` and this README — so issues and patches belong there.
 
-syn-disks 0.1.0-25 · GPL-2.0-or-later
+syn-disks 0.1.0-26 · GPL-2.0-or-later
